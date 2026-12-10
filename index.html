@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- This line makes the page fit every phone screen -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14081f">
+  <title>Happy Birthday Sahar 🎂</title>
+
+  <!-- Pretty fonts from Google Fonts.
+       OPTIONAL: if you delete these 3 lines (or the phone is offline)
+       the site simply uses normal fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- All the design (colors, sizes, animations) lives in style.css -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== Background layers (filled by script.js) ===== -->
+  <div id="stars"></div>      <!-- twinkling stars -->
+  <div id="confetti"></div>   <!-- falling confetti -->
+
+
+  <!-- =====================================================
+       SCENE 1 : title + birthday cake
+       ===================================================== -->
+  <section id="scene-cake" class="scene scene-cake active">
+
+    <!-- The title. script.js splits it into letters so each letter can animate.
+         ✏️ To change the name, edit "Sahar" below (and the <title> above). -->
+    <h1 id="title" class="title" aria-label="Happy Birthday Sahar">
+      <span class="line">Happy Birthday</span>
+      <span class="line name">Sahar</span>
+    </h1>
+
+    <!-- The cake is drawn only with CSS (see style.css, section 4) -->
+    <div class="cake-area">
+      <div class="cake" id="cake">
+
+        <div class="plate"></div>
+
+        <!-- Knife (used when we cut the cake) -->
+        <div class="knife" id="knife">
+          <div class="handle"></div>
+          <div class="blade"></div>
+        </div>
+
+        <div class="cake-body" id="cake-body">
+
+          <!-- 3 candles. Each one has a flame and a little puff of smoke -->
+          <div class="candles">
+            <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+            <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+            <div class="candle"><span class="flame"></span><span class="smoke"></span></div>
+          </div>
+
+          <!-- Top layer -->
+          <div class="layer top">
+            <div class="icing"></div>
+          </div>
+
+          <!-- Bottom layer, with the number 18 on it -->
+          <div class="layer bottom">
+            <div class="icing"></div>
+            <div class="age">18</div> <!-- ✏️ change the age here -->
+          </div>
+
+          <!-- The creamy inside you see after the slice is cut away -->
+          <div class="cutface"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Instruction text. script.js changes the words (see SETTINGS in script.js) -->
+    <p id="hint" class="hint"></p>
+  </section>
+
+
+  <!-- =====================================================
+       SCENE 2 : envelope opens, then the message appears
+       ===================================================== -->
+  <section id="scene-message" class="scene scene-message">
+
+    <!-- The envelope (it opens by itself) -->
+    <div class="envelope" id="envelope">
+      <div class="env-back"></div>
+      <div class="env-paper"></div>   <!-- small paper that slides out -->
+      <div class="env-front"></div>
+      <div class="env-flap"></div>
+      <div class="env-seal">♥</div>
+    </div>
+
+    <!-- The big letter that appears after the envelope opens -->
+    <div class="letter-box" id="letter-box">
+
+      <!-- ✍️✍️✍️ YOUR MESSAGE GOES HERE ✍️✍️✍️ -->
+
+      <div class="paper" id="paper">
+        <h2>Dear Sahar,</h2>
+
+        <p>Happy Birthday Sahora! 🥳🥳 Wishing you an even brighter future ahead, and Iam so grateful to God every day that we are FRIENDS --- or maybe even more 🥳✨🥂</p>
+
+        <p class="signature">Take care of yourself,<br>Anto ❤️</p>
+      </div>
+
+      <!-- Bottom area: a "scroll" hint, then the button appears when she reaches the end -->
+      <div class="letter-footer">
+        <p class="scroll-hint" id="scroll-hint">⬇ scroll to keep reading</p>
+        <button class="btn" id="finish-btn">I finished reading 💖</button>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =====================================================
+       SCENE 3 : the gift box
+       ===================================================== -->
+  <section id="scene-gift" class="scene scene-gift">
+
+    <h2 class="gift-title">I have a gift for you 🎁</h2>   <!-- ✏️ edit the text -->
+
+    <div class="gift-area">
+      <div class="gift" id="gift">
+        <div class="gift-glow"></div>                         <!-- golden light when it opens -->
+        <div class="gift-box"></div>
+        <div class="gift-lid"><span class="bow-knot"></span></div>
+      </div>
+    </div>
+
+    <p id="gift-hint" class="hint">👆 Tap the gift to open it</p>   <!-- ✏️ edit the text -->
+  </section>
+
+
+  <!-- Golden flash that covers the screen before we jump to the necklace page -->
+  <div id="flash" class="flash"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

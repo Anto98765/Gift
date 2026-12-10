@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit every phone screen -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14081f">
+  <title>Sahar's Necklace</title>
+
+  <!-- ===== "Install as an app" settings (PWA) ===== -->
+  <link rel="manifest" href="manifest.json">            <!-- app name, icons, colors -->
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">   <!-- icon on iPhone -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Necklace">   <!-- ✏️ name under the icon on iPhone -->
+
+  <!-- The fonts are saved INSIDE the app (fonts folder, see necklace.css),
+       so nothing is loaded from the internet. -->
+  <link rel="stylesheet" href="necklace.css">
+</head>
+
+<body>
+
+  <div id="stars"></div>                 <!-- twinkling stars (filled by necklace.js) -->
+  <div class="intro-flash"></div>        <!-- golden flash that fades away at the start -->
+
+  <main class="stage">
+
+    <!-- ===== THE NECKLACE (drawn with SVG) =====
+         The chain hangs from a little hook, and the golden cross hangs at the bottom.
+         ✏️ Colors: change the stop-color values inside <linearGradient id="gold"> -->
+    <div class="necklace-wrap">
+      <svg viewBox="0 0 400 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Golden cross necklace">
+        <defs>
+          <!-- gold color (light → dark) -->
+          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0"   stop-color="#fff3b0"/>
+            <stop offset=".35" stop-color="#ffd35c"/>
+            <stop offset=".7"  stop-color="#e0a21c"/>
+            <stop offset="1"   stop-color="#b8780a"/>
+          </linearGradient>
+
+          <!-- soft golden light behind the cross -->
+          <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#ffd35c" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#ffd35c" stop-opacity="0"/>
+          </radialGradient>
+
+          <!-- a 4-point sparkle star (used several times below) -->
+          <path id="spark" d="M0 -9 Q1 -1 9 0 Q1 1 0 9 Q-1 1 -9 0 Q-1 -1 0 -9Z" fill="#fff"/>
+        </defs>
+
+        <!-- glow -->
+        <circle class="glow" cx="200" cy="430" r="170" fill="url(#glow)"/>
+
+        <!-- hook -->
+        <circle cx="200" cy="20" r="9" fill="url(#gold)"/>
+        <circle cx="200" cy="20" r="3.5" fill="#6b4208"/>
+
+        <!-- the chain: two paths on top of each other (gold + a thin shine) -->
+        <path d="M200 24 C 70 50, 50 250, 200 340 C 350 250, 330 50, 200 24"
+              fill="none" stroke="url(#gold)" stroke-width="5"
+              stroke-linecap="round" stroke-dasharray="5 7"/>
+        <path d="M200 24 C 70 50, 50 250, 200 340 C 350 250, 330 50, 200 24"
+              fill="none" stroke="#fff6c9" stroke-opacity=".55" stroke-width="1.6"
+              stroke-linecap="round" stroke-dasharray="5 7"/>
+
+        <!-- the pendant (ring + cross). It swings a little (see necklace.css) -->
+        <g class="pendant">
+          <g transform="translate(200 346)">
+            <circle cx="0" cy="-8" r="8" fill="none" stroke="url(#gold)" stroke-width="3.5"/>   <!-- ring -->
+            <!-- shadow of the cross -->
+            <path transform="translate(2 3)" d="M-13 4 H13 V38 H44 V64 H13 V154 H-13 V64 H-44 V38 H-13 Z" fill="#7a4c06" opacity=".35"/>
+            <!-- the cross -->
+            <path d="M-13 4 H13 V38 H44 V64 H13 V154 H-13 V64 H-44 V38 H-13 Z"
+                  fill="url(#gold)" stroke="#a8741a" stroke-width="1.5" stroke-linejoin="round"/>
+            <!-- shiny inner line -->
+            <path d="M-8 9 H8 V43 H39 V59 H8 V149 H-8 V59 H-39 V43 H-8 Z"
+                  fill="none" stroke="#fff4b8" stroke-width="1.2" opacity=".75"/>
+            <!-- little jewel in the middle -->
+            <circle cx="0" cy="51" r="5" fill="#fff0a8" stroke="#b8780a" stroke-width="1"/>
+          </g>
+        </g>
+
+        <!-- sparkles: translate(x y) is the position, scale() is the size,
+             style="animation-delay" is when it starts twinkling -->
+        <g transform="translate(176 392) scale(1.2)"><use href="#spark" class="sparkle" style="animation-delay:2.6s"/></g>
+        <g transform="translate(228 432)"><use href="#spark" class="sparkle" style="animation-delay:3.1s"/></g>
+        <g transform="translate(200 478) scale(.9)"><use href="#spark" class="sparkle" style="animation-delay:3.6s"/></g>
+        <g transform="translate(104 160) scale(.9)"><use href="#spark" class="sparkle" style="animation-delay:2.8s"/></g>
+        <g transform="translate(300 200)"><use href="#spark" class="sparkle" style="animation-delay:3.3s"/></g>
+        <g transform="translate(130 275) scale(.8)"><use href="#spark" class="sparkle" style="animation-delay:3.8s"/></g>
+        <g transform="translate(272 292) scale(1.1)"><use href="#spark" class="sparkle" style="animation-delay:4.2s"/></g>
+        <g transform="translate(214 50) scale(.8)"><use href="#spark" class="sparkle" style="animation-delay:2.9s"/></g>
+      </svg>
+    </div>
+
+    <!-- The sentence that appears under the necklace every time she opens the app -->
+    <p class="phrase">Made with love for you <span class="heart">♥</span><br>From Anto</p>   <!-- ✏️ edit the sentence -->
+
+    <!-- Install button (necklace.js hides it when the app is already installed) -->
+    <div class="install-area" id="install-area">
+      <button class="btn" id="install-btn">📲 Save this necklace on your phone</button>
+      <p class="install-note" id="install-note">It will be saved as an app 💛</p>
+    </div>
+  </main>
+
+  <!-- Help window (shown when the phone needs manual install steps) -->
+  <div class="help" id="help" hidden>
+    <div class="help-box">
+      <div id="help-content"></div>
+      <button class="btn" id="help-close">OK</button>
+    </div>
+  </div>
+
+  <script src="necklace.js"></script>
+</body>
+</html>
